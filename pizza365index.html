@@ -12,6 +12,16 @@
   <link rel="stylesheet" href="css/stylemin.css">
   <link rel="stylesheet" href="css/color.css">
   <title> Pizza 365 v0.5</title>
+  <style>
+    .h2-edit {
+      font-weight: bold;
+      color: white;
+      background-color: blue;
+      border-radius: 10px;
+      font-family: 'Times New Roman', Times, serif;
+    }
+  </style>
+
 </head>
 
 <body>
@@ -27,10 +37,10 @@
           <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav nav-fill w-100">
               <li class="nav-item active">
-                <a class="nav-link" href="#">HOME</a>
+                <a class="nav-link" href="#">TRANG CHỦ</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="#combo">SIZE COMBOS</a>
+                <a class="nav-link" href="#combo">COMBO PIZZA</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="#type">PIZZA TYPES</a>
@@ -96,7 +106,7 @@
 
           <!-- Title ưu điểm của Quán -->
           <div class="col-sm-12 text-center p-4 mt-4">
-            <h2><b class="p-2 border-bottom">Tại sao lại Pizza 365</b></h2>
+            <h2><b class="p-2 border-bottom h2-edit">Tại sao lại Pizza 365</b></h2>
           </div>
 
           <!-- Content ưu điểm của Quán -->
@@ -180,7 +190,8 @@
                     </ul>
                   </div>
                   <div class="card-footer text-center">
-                    <button class="btn-green" id="btn-size-medium" data-is-selected="N" onclick="onBtnSizeMediumClick()"> Chọn </button>
+                    <button class="btn-green" id="btn-size-medium" data-is-selected="N"
+                      onclick="onBtnSizeMediumClick()"> Chọn </button>
                   </div>
                 </div>
               </div>
@@ -203,7 +214,8 @@
                     </ul>
                   </div>
                   <div class="card-footer text-center">
-                    <button class="btn-green" id="btn-size-large" data-is-selected="N" onclick="onBtnSizeLargeClick()"> Chọn </button>
+                    <button class="btn-green" id="btn-size-large" data-is-selected="N" onclick="onBtnSizeLargeClick()">
+                      Chọn </button>
                   </div>
                 </div>
               </div>
@@ -231,7 +243,8 @@
                       Hawai.
                     </p>
                     <p>
-                      <button class="btn-green" id="btn-type-hawai" data-is-selected="N" onclick="onBtnTypeHawaiClick()"> Chọn </button>
+                      <button class="btn-green" id="btn-type-hawai" data-is-selected="N"
+                        onclick="onBtnTypeHawaiClick()"> Chọn </button>
                     </p>
                   </div>
                 </div>
@@ -246,7 +259,8 @@
                       Bạn đã thử pizza được chế biến từ nguyên liệu hải sản chưa ?
                     </p>
                     <p>
-                      <button class="btn-green" id="btn-type-hai-san" data-is-selected="N" onclick="onBtnTypeHaiSanClick()"> Chọn </button>
+                      <button class="btn-green" id="btn-type-hai-san" data-is-selected="N"
+                        onclick="onBtnTypeHaiSanClick()"> Chọn </button>
                     </p>
                   </div>
                 </div>
@@ -261,7 +275,8 @@
                       Được chế biến từ thịt bacon. Mang đến hương vị mới lạ.
                     </p>
                     <p>
-                      <button class="btn-green" id="btn-type-bacon" data-is-selected="N" onclick="onBtnTypeBaconClick()"> Chọn </button>
+                      <button class="btn-green" id="btn-type-bacon" data-is-selected="N"
+                        onclick="onBtnTypeBaconClick()"> Chọn </button>
                     </p>
                   </div>
                 </div>
@@ -304,7 +319,7 @@
                   <label for="inp-voucher">Mã giảm giá ( Voucher ID)</label>
                   <input type="text" class="form-control" id="input-voucher" placeholder="Mã voucher..." />
                 </div>
-                <button type="button" class="btn-green"  onclick="onBtnKiemTraDonClick()"> Kiểm tra đơn </button>
+                <button type="button" class="btn-green" onclick="onBtnKiemTraDonClick()"> Kiểm tra đơn </button>
               </div>
             </div>
           </div>
@@ -456,7 +471,7 @@
     if (vKetQuaKiemTra) {
       //Bước 3: Hiển thị (ghi ra console)
       inThongTinRaConsole(vOrder);
-    }    
+    }
   }
   /*** REGION 4 - Common funtions - Vùng khai báo hàm dùng chung trong toàn bộ chương trình*/
   //function get combo (lấy menu được chọn)
@@ -544,7 +559,7 @@
     var vPercent = 0;
     // goi ham tinh phan tram
     var vVoucherObj = getVoucherById(vValueInputVoucherID);
-    if (vValueInputVoucherID != ""  && vVoucherObj != null) {
+    if (vValueInputVoucherID != "" && vVoucherObj != null) {
       vPercent = vVoucherObj.percentDiscount;
     }
     var vOrderInfo = {
@@ -568,7 +583,7 @@
   // Hàm kiểm tra thông tin đơn hàng
   // input: Đối tượng đơn hàng
   // output: Đúng / Sai (true/ false)
-  function checkValidatedForm(paramOrder) { 
+  function checkValidatedForm(paramOrder) {
     if (paramOrder.menuCombo.menuName === "") {
       alert("Chọn combo pizza...");
       return false;
@@ -581,7 +596,7 @@
       alert("Nhập họ và tên");
       return false;
     }
-    if(validateEmail(paramOrder.email) == false) {
+    if (validateEmail(paramOrder.email) == false) {
       alert("Email không đúng định dạng");
       return false;
     }
@@ -589,7 +604,7 @@
       alert("Chưa nhập số điện thoại");
       return false;
     }
-    if (validatePhoneNumber(paramOrder.dienThoai) == false) { 
+    if (validatePhoneNumber(paramOrder.dienThoai) == false) {
       alert('Nhập số điện thoại chính xác')
       return false;
     }
@@ -600,7 +615,7 @@
     return true;
   }
 
-   
+
 
   // hàm đổi mầu nút khi chọn combo
   function changeComboButtonColor(paramPlan) {
@@ -699,7 +714,7 @@
    đầu vào: email cần kiểm tra
    đầu ra: return true nếu email đúng định dang; và ngược lại return false nếu email sai định dạng
    */
-   function validateEmail(paramEmail) {
+  function validateEmail(paramEmail) {
     var vRegexEmail = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     var vResult = false;
     if (paramEmail.match(vRegexEmail)) {
@@ -720,10 +735,10 @@
       return false;
     }
     if (paramPhoneNumber.length < 10 && paramPhoneNumber.length > 12) {
-       return false;
+      return false;
     }
     if (!(paramPhoneNumber.startsWith(0) || paramPhoneNumber.startsWith('+'))) {
-       return false;
+      return false;
     }
     return true;
   }
@@ -752,7 +767,7 @@
   }
 
   // Hàm ghi thông tin đặt hàng ra console
-  function inThongTinRaConsole(paramOrder) { 
+  function inThongTinRaConsole(paramOrder) {
     console.log("%c Thông tin đặt hàng", "color: green;");
     console.log("Họ và tên: " + paramOrder.hoVaTen);
     console.log("Email: " + paramOrder.email);
